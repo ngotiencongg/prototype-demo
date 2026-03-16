@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMC Smart Learning Hub</title>
+  <meta name="description" content="CMC Smart Learning Hub – Hệ thống học tập thông minh CMC" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       LOGIN SCREEN
+       ============================================================ -->
+  <div id="screen-login" class="screen active">
+    <div class="login-wrapper">
+      <button id="login-theme-toggle" class="login-theme-toggle" aria-label="Dark mode">🌙</button>
+      <div class="login-card">
+        <div class="login-logo">🎓</div>
+        <h1 class="login-title">CMC Smart Learning</h1>
+        <p class="login-subtitle">Đăng nhập để bắt đầu hành trình học tập</p>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email sinh viên</label>
+            <input class="form-input" type="email" id="login-email" placeholder="yourname@cmc.edu.vn" autocomplete="email" />
+            <span class="field-error" id="login-email-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Mật khẩu</label>
+            <div class="password-wrapper">
+              <input class="form-input" type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" />
+              <button type="button" class="password-toggle" id="toggle-password" aria-label="Hiện mật khẩu">👁️</button>
+            </div>
+            <span class="field-error" id="login-password-error"></span>
+          </div>
+          <a href="#" class="forgot-link" id="forgot-link">Quên mật khẩu?</a>
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="login-btn">
+            <span class="btn-text">Đăng nhập</span>
+          </button>
+        </form>
+
+        <div class="login-divider">hoặc</div>
+        <button class="btn btn-microsoft btn-full" id="btn-microsoft-login">
+          <span>🪟</span> Đăng nhập bằng Microsoft
+        </button>
+        <p class="login-footer">Demo: <strong>demo@cmc.edu.vn</strong> / <strong>123456</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-overlay" id="forgot-modal">
+    <div class="modal-box">
+      <h3>🔐 Quên mật khẩu</h3>
+      <p>Nhập email để nhận link đặt lại mật khẩu.</p>
+      <form id="forgot-form" novalidate>
+        <div class="form-group">
+          <input class="form-input" type="email" id="forgot-email" placeholder="yourname@cmc.edu.vn" />
+          <span class="field-error" id="forgot-email-error"></span>
+        </div>
+        <div style="display:flex;gap:0.75rem">
+          <button type="button" class="btn btn-secondary" id="forgot-cancel" style="flex:1">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="forgot-submit" style="flex:1">Gửi link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ONBOARDING
+       ============================================================ -->
+  <div id="screen-onboarding" class="screen">
+    <div class="onboarding-wrapper">
+      <div class="onboarding-slide active" data-slide="0">
+        <div class="onboarding-icon icon-1">📚</div>
+        <h2>Chào mừng đến CMC Learning</h2>
+        <p>Hệ thống học tập thông minh giúp bạn quản lý việc học hiệu quả hơn với AI.</p>
+      </div>
+      <div class="onboarding-slide" data-slide="1">
+        <div class="onboarding-icon icon-2">🤖</div>
+        <h2>AI hỗ trợ 24/7</h2>
+        <p>Trợ lý AI thông minh giúp bạn lập kế hoạch, gợi ý tài liệu và phân tích kết quả học tập.</p>
+      </div>
+      <div class="onboarding-slide" data-slide="2">
+        <div class="onboarding-icon icon-3">🎯</div>
+        <h2>Đặt mục tiêu & Theo dõi</h2>
+        <p>Thiết lập mục tiêu học tập cá nhân và theo dõi tiến độ theo thời gian thực.</p>
+      </div>
+      <div class="onboarding-dots">
+        <span class="dot active" data-dot="0"></span>
+        <span class="dot" data-dot="1"></span>
+        <span class="dot" data-dot="2"></span>
+      </div>
+      <div class="onboarding-actions">
+        <button class="btn btn-ghost" id="onboarding-skip">Bỏ qua</button>
+        <button class="btn btn-primary" id="onboarding-next">Tiếp theo →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       DASHBOARD
+       ============================================================ -->
+  <div id="screen-dashboard" class="screen">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon">C</div>
+        <span>CMC Learning</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn theme-toggle" id="dashboard-theme-toggle" aria-label="Dark mode">🌙</button>
+        <button class="topbar-btn notif-badge" id="btn-open-notif" aria-label="Thông báo">🔔</button>
+      </div>
+    </div>
+
+    <div class="dashboard-wrapper">
+      <div class="dashboard-header">
+        <div class="dashboard-greeting">
+          <h1 id="greeting-text">Chào, Ngọc Anh! 👋</h1>
+          <p id="greeting-date"></p>
+        </div>
+        <div class="dashboard-avatar" id="btn-go-profile" title="Xem profile">NA</div>
+      </div>
+
+      <!-- Enhanced Widgets -->
+      <div class="dashboard-widgets" id="dashboard-widgets"></div>
+
+      <!-- Inline Notification Feed -->
+      <h3 class="section-title">🔔 Thông báo mới</h3>
+      <div class="dashboard-notif-feed" id="dashboard-notif-feed"></div>
+
+      <!-- CTA -->
+      <div class="dashboard-cta-card">
+        <h2>🎯 Bắt đầu thiết lập mục tiêu</h2>
+        <p>Đặt mục tiêu học tập cho tuần này và để AI giúp bạn lập kế hoạch tối ưu.</p>
+        <button class="btn" id="cta-start">Bắt đầu ngay</button>
+      </div>
+
+      <!-- Schedule with Deep-link Actions -->
+      <h3 class="section-title">📅 Lịch học hôm nay</h3>
+      <div class="schedule-list" id="schedule-list"></div>
+
+      <!-- Deadlines with Color-coded Countdown & Actions -->
+      <h3 class="section-title">⏰ Deadline sắp tới</h3>
+      <div class="deadline-list" id="deadline-list"></div>
+
+      <!-- Records -->
+      <h3 class="section-title">📋 Hoạt động gần đây</h3>
+      <div class="records-list" id="records-list"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN FLOW (4 steps)
+       ============================================================ -->
+  <div id="screen-flow" class="screen">
+    <div class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon">C</div>
+        <span>CMC Learning</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" id="flow-back-dashboard" aria-label="Quay lại">←</button>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrapper">
+      <div class="progress-steps" id="progress-steps">
+        <div class="progress-step active" data-step="0">
+          <div class="step-circle">1</div>
+          <div class="step-label">Chọn môn</div>
+        </div>
+        <div class="progress-step" data-step="1">
+          <div class="step-circle">2</div>
+          <div class="step-label">Nhập TT</div>
+        </div>
+        <div class="progress-step" data-step="2">
+          <div class="step-circle">3</div>
+          <div class="step-label">Xem lại</div>
+        </div>
+        <div class="progress-step" data-step="3">
+          <div class="step-circle">4</div>
+          <div class="step-label">Xác nhận</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-wrapper">
+      <!-- Step 1: Select Course -->
+      <div class="flow-screen active" data-flow="0">
+        <h2 class="flow-title">Chọn môn học</h2>
+        <p class="flow-desc">Chọn môn học mà bạn muốn thiết lập mục tiêu.</p>
+        <div class="course-grid" id="course-grid"></div>
+        <span class="field-error" id="course-error"></span>
+        <div class="flow-actions">
+          <span></span>
+          <button class="btn btn-primary" id="flow-next-1">Tiếp theo →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Input Details -->
+      <div class="flow-screen" data-flow="1">
+        <h2 class="flow-title">Nhập thông tin mục tiêu</h2>
+        <p class="flow-desc">Mô tả mục tiêu học tập cụ thể của bạn.</p>
+        <div class="form-group">
+          <label class="form-label" for="goal-title">Tiêu đề mục tiêu *</label>
+          <input class="form-input" type="text" id="goal-title" placeholder="VD: Hoàn thành Lab 6 – Sorting Algorithms" maxlength="100" />
+          <span class="field-error" id="goal-title-error"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="goal-desc">Mô tả chi tiết</label>
+          <textarea class="form-textarea" id="goal-desc" placeholder="Mô tả cụ thể những gì bạn muốn đạt được..." maxlength="300"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="goal-deadline">Thời hạn</label>
+          <input class="form-input" type="date" id="goal-deadline" />
+        </div>
+        <div class="flow-actions">
+          <button class="btn btn-secondary" id="flow-back-1">← Quay lại</button>
+          <button class="btn btn-primary" id="flow-next-2">Xem trước →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Preview -->
+      <div class="flow-screen" data-flow="2">
+        <h2 class="flow-title">Xem trước mục tiêu</h2>
+        <p class="flow-desc">Kiểm tra lại thông tin trước khi xác nhận.</p>
+        <div class="preview-card">
+          <div class="preview-header">📋 Chi tiết mục tiêu</div>
+          <div class="preview-body" id="preview-body"></div>
+        </div>
+        <div class="flow-actions">
+          <button class="btn btn-secondary" id="flow-back-2">← Chỉnh sửa</button>
+          <button class="btn btn-primary" id="flow-next-3">Xác nhận ✓</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Confirm -->
+      <div class="flow-screen" data-flow="3">
+        <div id="result-area"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PROFILE SCREEN
+       ============================================================ -->
+  <div id="screen-profile" class="screen">
+    <div class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon">C</div>
+        <span>Hồ sơ</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" id="profile-back" aria-label="Quay lại">←</button>
+      </div>
+    </div>
+    <div class="profile-wrapper" id="profile-content"></div>
+  </div>
+
+  <!-- ============================================================
+       COURSE DETAIL SCREEN
+       ============================================================ -->
+  <div id="screen-course-detail" class="screen">
+    <div class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon">C</div>
+        <span>Chi tiết môn học</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" id="course-detail-back" aria-label="Quay lại">←</button>
+      </div>
+    </div>
+    <div class="course-detail-wrapper" id="course-detail-content"></div>
+  </div>
+
+  <!-- ============================================================
+       STUDY ANALYTICS SCREEN
+       ============================================================ -->
+  <div id="screen-analytics" class="screen">
+    <div class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon">C</div>
+        <span>Thống kê học tập</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" id="analytics-back" aria-label="Quay lại">←</button>
+      </div>
+    </div>
+    <div class="analytics-wrapper" id="analytics-content"></div>
+  </div>
+
+  <!-- ============================================================
+       NOTIFICATION PANEL (slide-in)
+       ============================================================ -->
+  <div class="notif-panel-backdrop" id="notif-backdrop"></div>
+  <div class="notif-panel" id="notif-panel">
+    <div class="notif-panel-header">
+      <span>🔔 Thông báo</span>
+      <button class="notif-panel-close" id="btn-close-notif">✕</button>
+    </div>
+    <div class="notif-panel-body" id="notif-body"></div>
+  </div>
+
+  <!-- ============================================================
+       AI CHAT WIDGET
+       ============================================================ -->
+  <button class="chat-fab" id="chat-fab" title="Chat AI">💬</button>
+  <div class="chat-panel" id="chat-panel">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-info">🤖 CMC AI Assistant</div>
+        <div class="chat-header-status">Luôn sẵn sàng hỗ trợ</div>
+      </div>
+      <button class="chat-close" id="chat-close">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">Chào bạn! Mình là CMC AI Assistant 🤖. Bạn cần hỗ trợ gì về việc học tập?</div>
+    </div>
+    <div class="chat-input-wrapper">
+      <input class="chat-input" type="text" id="chat-input" placeholder="Nhập tin nhắn..." />
+      <button class="chat-send-btn" id="chat-send">➤</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BOTTOM NAVIGATION
+       ============================================================ -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="bottom-nav-item active" data-nav="dashboard">
+      <span class="nav-icon">🏠</span>
+      <span>Dashboard</span>
+    </button>
+    <button class="bottom-nav-item" data-nav="courses">
+      <span class="nav-icon">📚</span>
+      <span>Môn học</span>
+    </button>
+    <button class="bottom-nav-item" data-nav="analytics">
+      <span class="nav-icon">📊</span>
+      <span>Thống kê</span>
+    </button>
+    <button class="bottom-nav-item" data-nav="chat">
+      <span class="nav-icon">🤖</span>
+      <span>Chat AI</span>
+    </button>
+    <button class="bottom-nav-item" data-nav="profile">
+      <span class="nav-icon">👤</span>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <!-- ============================================================
+       CONFIRM POPUP
+       ============================================================ -->
+  <div class="confirm-overlay" id="confirm-overlay">
+    <div class="confirm-box" id="confirm-box"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
